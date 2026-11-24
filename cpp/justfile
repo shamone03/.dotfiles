@@ -85,7 +85,7 @@ build-order update="false":
     conan graph build-order --build missing -pr:a {{ build_profile }} {{ conan_verbosity }} {{ extra_install_args }} {{ if update == "true" { "--update" } else { "" } }} --reduce --format json --out-file=.cache/build_order.json; \
     open .cache/build_order.json | get order | enumerate | each { |layer| $"(ansi yellow)Layer ($layer.index + 1): (ansi reset)($layer.item | length) packages\n" ++ ($layer.item | each { $"  ($in.ref)" } | str join "\n") } | to text | save .cache/build_order.txt --force; \
     print $"(open .cache/build_order.txt)"; \
-    print $"(open .cache/build_order.json | get order | each { $in | length } | math sum) packages total"; \
+    print $"(open .cache/build_order.json | get order | each { $in | length } | if ($in | is-not-empty) { math sum } else { 0 }) packages total"; \
 
 [doc('Conan install with dependencies from cache')]
 install: installf
