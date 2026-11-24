@@ -38,3 +38,8 @@ export def git-log [] {
 export def "into env" []: record -> string {
     transpose key value | each { $"($in.key)=($in.value)" } | str join "\n"
 }
+
+export def "whats using" []: string -> table<pid: int, name: string, cwd: string, command: string> {
+    let output = $in
+    ps --long | select pid name cwd command | where cwd != null | where { ($in.cwd | str lowercase | path split) == ($output | str lowercase | path split) }
+}

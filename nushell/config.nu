@@ -108,7 +108,7 @@ $env.config.menus ++= [
             layout: columnar,
             page_size: 24
         },
-        source: { |buffer, position|
+        source: { |buffer, place|
             just --dump --unstable --dump-format json
             | from json
             | get recipes
