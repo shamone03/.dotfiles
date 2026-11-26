@@ -1,3 +1,0 @@
-include(clang-ninja-multi-debug)
-[settings]
-build_type=Release
