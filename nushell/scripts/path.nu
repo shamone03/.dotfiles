@@ -28,3 +28,22 @@ export def rev-parse [filename: string, --ceiling(-c): string, --floor(-f): stri
 export def forward-slash []: string -> string {
     $in | str replace '\' '/' --all
 }
+
+# Returns true if `parent` is a strict ancestor of `child`
+export def is-parent-of [
+    child: path        # The potential child path
+    --strict (-s)      # Return false if both paths are identical
+]: path -> bool {
+    let parent = ($in | path expand | path split)
+    let target = ($child | path expand | path split)
+
+    if $strict and ($parent | length) >= ($target | length) {
+        return false
+    }
+
+    if ($parent | length) > ($target | length) {
+        return false
+    }
+
+    ($target | first ($parent | length)) == $parent
+}

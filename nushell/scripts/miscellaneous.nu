@@ -1,3 +1,5 @@
+use path.nu
+
 export def open-repo [--pull-request(-p)] {
     mut link = git config --get remote.origin.url | str trim
     let branch = git branch --show-current | str trim
@@ -39,9 +41,19 @@ export def "into env" []: record -> string {
     transpose key value | each { $"($in.key)=($in.value)" } | str join "\n"
 }
 
-export def "whats using" []: string -> table<pid: int, name: string, cwd: string, command: string> {
-    let output = $in
-    ps --long | select pid name cwd command | where cwd != null | where { ($in.cwd | str lowercase | path split) == ($output | str lowercase | path split) }
+export def "whats using" [path?: string]: [
+    string -> table<pid: int, name: string, cwd: string, command: string>
+    nothing -> table<pid: int, name: string, cwd: string, command: string>
+] {
+    if $in != null and $path != null {
+        error make "Must specify parameter through pipeline or argument, not both"
+    }
+    let output = $in | default $path
+    if $output == null {
+        error make "Must specify parameter through pipeline or argument"
+    }
+    let output = $output | path expand --no-symlink
+    ps --long | select pid name cwd command | where cwd != null | where { |proc| $output | path is-parent-of $proc.cwd }
 }
 
 def "history ui" [] {
