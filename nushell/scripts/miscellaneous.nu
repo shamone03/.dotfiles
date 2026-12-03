@@ -43,3 +43,19 @@ export def "whats using" []: string -> table<pid: int, name: string, cwd: string
     let output = $in
     ps --long | select pid name cwd command | where cwd != null | where { ($in.cwd | str lowercase | path split) == ($output | str lowercase | path split) }
 }
+
+def "history ui" [] {
+    let r = history
+        | get command
+        | reverse
+        | uniq
+        | wrap command
+        | tui label --titlebar "history"
+        | tui search --focus --bind / --fuzzy --columns [command] --placeholder "fuzzy filter"
+        | tui table --columns [command]
+        | tui label --status "type to filter  enter: put on the command line  esc esc: cancel"
+        | tui run --dialog --size [100 24]
+    if $r.action == "submit" {
+        commandline edit --replace $r.selected.command
+    }
+}

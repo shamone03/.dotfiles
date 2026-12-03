@@ -243,6 +243,10 @@ devenv:
         | where not ([ $root $it.file_name ] | path join | path exists)
         | each {
             mklink ([ $root $in.file_name ] | path join | str replace '/' '\' --all) $in.file_path;
+        }
+    $links
+        | each { { file_name: ($in | path basename), file_path: ($in | str replace '/' '\' --all) } }
+        | each {
             attrib +h ([ $root $in.file_name ] | path join | str replace '/' '\' --all) /l o> (null-device)
         }
 

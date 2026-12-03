@@ -9,3 +9,4 @@ nushell/plugin.msgpackz
 /nushell/work*
 /vscode/work*
 /nushell/autoload
+/conan-config
