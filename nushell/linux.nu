@@ -1,7 +1,7 @@
 export def "start-wm" [] {
     if $nu.os-info.name == "linux" {
         if (ps | where name has start-hyprland | is-empty) {
-           start-hyprland
+            start-hyprland
         }
     }
 }
@@ -9,13 +9,15 @@ export def "start-wm" [] {
 export-env {
     if $nu.os-info.name == "linux" {
         $env.projects = $env.HOME | path join Projects
-        $env.config.keybindings ++= [{
-            name: start_wm
-            modifier: alt
-            keycode: char_m
-            mode: [emacs vi_insert vi_normal]
-            event: { send: executehostcommand, cmd: "start-wm" }
-        }]
+        $env.config.keybindings ++= [
+            {
+                name: start_wm
+                modifier: alt
+                keycode: char_m
+                mode: [emacs vi_insert vi_normal]
+                event: {send: executehostcommand, cmd: "start-wm"}
+            }
+        ]
     }
 }
 

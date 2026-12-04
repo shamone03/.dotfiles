@@ -9,28 +9,30 @@ export def "to log" [path: string]: string -> nothing {
 }
 
 export def update-theme [--use-wallpaper] {
-    if ($use_wallpaper) {
+    if $use_wallpaper {
         wal -i (open $current_wallpaper_path --raw | str trim) -se -a fff
     } else {
         wal --theme random
     }
-    pywalfox update o+e>| | to text | to log theme-switch.log
+    pywalfox update o+e>| to text | to log theme-switch.log
 }
 
 export def update-wallpaper [wallpaper_path: string] {
-  let path = $wallpaper_path | path expand
+    let path = $wallpaper_path | path expand
     hyprctl hyprpaper wallpaper $",($path)"
     $path | str trim | save $current_wallpaper_path --force
     update-theme --use-wallpaper
 }
 
 export def random-wallpaper [wallpaper_dir?: string] {
-  if not ($current_wallpaper_path | path exists) {
-    mkdir ($current_wallpaper_path | | path dirname)
-    touch $current_wallpaper_path
-  }
+    if not ($current_wallpaper_path | path exists) {
+        mkdir ($current_wallpaper_path | path dirname)
+        touch $current_wallpaper_path
+    }
     mut current = open ~/.cache/shmn/current_wallpaper.txt --raw | str trim | default ""
-    let get_random = { || glob ($wallpaper_dir | default $"($env.HOME)/Pictures/wallpapers/**") --no-dir | shuffle | first }
+    let get_random = {||
+        glob ($wallpaper_dir | default $"($env.HOME)/Pictures/wallpapers/**") --no-dir | shuffle | first
+    }
     mut random = do $get_random
     while $random == $current {
         $random = do $get_random

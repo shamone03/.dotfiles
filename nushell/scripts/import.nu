@@ -1,6 +1,10 @@
 export def justfile [] {
     try {
-        mklink .justfile ([$env.projects .dotfiles cpp justfile] | path join | str replace '/' '\' --all)
+        mklink .justfile (
+            [$env.projects .dotfiles cpp justfile]
+            | path join
+            | str replace '/' '\' --all
+        )
     }
 }
 

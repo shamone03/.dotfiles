@@ -6,4 +6,3 @@ export def google [...query: string] {
         | $"https://www.google.com/search?q=($in)"
     )
 }
-

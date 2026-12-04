@@ -23,5 +23,5 @@ export def nix [] {
 }
 
 export def hypr [] {
-   ^nvim $"($env.projects)/.dotfiles/hypr/hyprland.lua"
+    ^nvim $"($env.projects)/.dotfiles/hypr/hyprland.lua"
 }

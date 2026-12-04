@@ -28,7 +28,7 @@ export def list-local-updates [] {
 }
 
 export def get-test-package-list [] {
-    glob **/* --no-dir  | each { $in | path relative-to (pwd) } | each { $'"($in)"' | path forward-slash } | str join ", " | $"[($in)]"
+    glob **/* --no-dir | each { $in | path relative-to (pwd) } | each { $'"($in)"' | path forward-slash } | str join ", " | $"[($in)]"
 }
 
 export module version {
@@ -39,7 +39,7 @@ export module version {
     export def bump [level: string@levels, --dry] {
         let version = just version | str trim
         let updated = $version | into semver | semver bump $level
-        if (not $dry) {
+        if not $dry {
             if ("conanfile.py" | path exists) {
                 let contents = open conanfile.py
                 if ($contents | str contains $version) {

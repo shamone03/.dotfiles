@@ -9,18 +9,18 @@ const firefox_theme_config_path = ($constants.temp_dir)/firefox-base16-theme.css
 
 export def list [] {
     http get https://api.github.com/repos/tinted-theming/schemes/git/trees/spec-0.11?recursive=1
-        | get tree
-        | get path
-        | where { $in =~ "base[1|2][6|4]/.*\\.yaml" }
-        | each { $in | str replace --regex "base../" "" | str replace ".yaml" "" }
-        | uniq
+    | get tree
+    | get path
+    | where { $in =~ "base[1|2][6|4]/.*\\.yaml" }
+    | each { $in | str replace --regex "base../" "" | str replace ".yaml" "" }
+    | uniq
 }
 
 export def info [theme?: string@list, --preview]: nothing -> record {
     let theme_scheme = if $theme == null and ($tinted_theme_config_path | path exists) {
         open $tinted_theme_config_path
     } else if $theme == null and (not ($tinted_theme_config_path | path exists)) {
-      error make "Theme not initialized"
+        error make "Theme not initialized"
     } else {
         try {
             http get $"https://raw.githubusercontent.com/tinted-theming/schemes/refs/heads/spec-0.11/base24/($theme).yaml"
@@ -29,7 +29,7 @@ export def info [theme?: string@list, --preview]: nothing -> record {
         }
     }
     if $preview {
-        $theme_scheme | update palette { $in | items { |k v| $"(ansi $v)($k): ($v)(ansi reset)" } }
+        $theme_scheme | update palette { $in | items {|k v| $"(ansi $v)($k): ($v)(ansi reset)" } }
     } else {
         $theme_scheme
     }
@@ -37,7 +37,7 @@ export def info [theme?: string@list, --preview]: nothing -> record {
 
 def update-cache [theme: string] {
     let theme_scheme = info $theme
-    let base = $theme_scheme | get system 
+    let base = $theme_scheme | get system
     $theme_scheme | save $tinted_theme_config_path --force
 }
 
@@ -50,11 +50,11 @@ export def nvim [theme: string] {
 export def wezterm [theme: string@list] {
     let theme_scheme = info $theme
     $theme_scheme
-        | rename --column { system: scheme }
-        | flatten --all palette
-        | into record
-        | to yaml
-        | save $wezterm_theme_config_path --force
+    | rename --column { system: scheme }
+    | flatten --all palette
+    | into record
+    | to yaml
+    | save $wezterm_theme_config_path --force
     touch ([$env.projects .dotfiles wezterm wezterm.lua] | path join)
     let result_theme = $theme_scheme | get system | $"($in)-($theme)"
 
@@ -65,7 +65,7 @@ export def lazygit [theme: string@list] {
     let lazygit_dir = [$env.projects .dotfiles lazygit] | path join
     let theme_scheme = info $theme
     let palette = $theme_scheme.palette
-    
+
     let lazygit_theme = try {
         http get $"https://raw.githubusercontent.com/tinted-theming/tinted-lazygit/refs/heads/main/themes/base16-($theme).yml"
     } catch {
@@ -73,15 +73,15 @@ export def lazygit [theme: string@list] {
         {
             gui: {
                 theme: {
-                    activeBorderColor: [$palette.base0D, bold],
-                    inactiveBorderColor: [$palette.base03],
-                    searchingActiveBorderColor: [$palette.base09],
-                    optionsTextColor: [$palette.base0D],
-                    selectedLineBgColor: [$palette.base02],
-                    cherryPickedCommitBgColor: [$palette.base03],
-                    cherryPickedCommitFgColor: [$palette.base0D],
-                    markedBaseCommitFgColor: [$palette.base0D],
-                    unstagedChangesColor: [$palette.base08],
+                    activeBorderColor: [$palette.base0D, bold]
+                    inactiveBorderColor: [$palette.base03]
+                    searchingActiveBorderColor: [$palette.base09]
+                    optionsTextColor: [$palette.base0D]
+                    selectedLineBgColor: [$palette.base02]
+                    cherryPickedCommitBgColor: [$palette.base03]
+                    cherryPickedCommitFgColor: [$palette.base0D]
+                    markedBaseCommitFgColor: [$palette.base0D]
+                    unstagedChangesColor: [$palette.base08]
                     defaultFgColor: [$palette.base05]
                 }
             }
@@ -112,7 +112,7 @@ export def firefox [theme: string@list] {
     let theme_scheme = info $theme
     let palette = $theme_scheme.palette
 
-    $palette | items { |k v| $"--($k): ($v);" } | str join "\n" | $":root {
+    $palette | items {|k v| $"--($k): ($v);" } | str join "\n" | $":root {
 ($in)
 }" | save $firefox_theme_config_path --force
 
@@ -126,8 +126,7 @@ export def all [theme: string@list] {
     nvim $theme
     firefox $theme
     if $nu.os-info.name == "linux" {
-      hypr $theme
-      quickshell $theme
+        hypr $theme
+        quickshell $theme
     }
 }
-

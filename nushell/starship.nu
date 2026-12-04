@@ -1,4 +1,6 @@
-export-env { $env.STARSHIP_SHELL = "nu"; load-env {
+export-env {
+    $env.STARSHIP_SHELL = "nu"
+    load-env {
     STARSHIP_SESSION_KEY: (random chars -l 16)
     PROMPT_MULTILINE_INDICATOR: (
         ^'starship' prompt --continuation
@@ -31,4 +33,5 @@ export-env { $env.STARSHIP_SHELL = "nu"; load-env {
                 --terminal-width (term size).columns
         )
     }
-} }
+}
+}

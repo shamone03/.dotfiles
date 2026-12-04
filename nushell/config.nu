@@ -82,7 +82,7 @@ $env.config.hooks.pre_prompt = [
     {
         let duration = $env.CMD_DURATION_MS | into duration --unit ms
         let last_command = (history --long | where session_id == (history session) | last).command?
-        if ($last_command != null) {
+        if $last_command != null {
             if (($last_command == "j") or ($last_command | str starts-with "j ") or ($last_command | str starts-with "just")) and $duration > 10sec {
                 let wd = $env.PWD | path relative-to $env.projects
                 if $env.LAST_EXIT_CODE == 0 {
@@ -96,19 +96,12 @@ $env.config.hooks.pre_prompt = [
 ]
 $env.config.menus ++= [
     {
-        name: just_menu,
-        only_buffer_difference: true,
-        style: {
-            text: white,
-            selected_text: magenta,
-            description_text: yellow
-        }
-        marker: "# ",
-        type: {
-            layout: columnar,
-            page_size: 24
-        },
-        source: { |buffer, place|
+        name: just_menu
+        only_buffer_difference: true
+        style: {text: white, selected_text: magenta, description_text: yellow}
+        marker: "# "
+        type: {layout: columnar, page_size: 24}
+        source: {|buffer, place|
             just --dump --unstable --dump-format json
             | from json
             | get recipes
@@ -125,78 +118,68 @@ $env.config.menus ++= [
 ]
 $env.config.keybindings ++= [
     {
-        name: open_yazi,
-        modifier: CONTROL,
-        keycode: char_y,
+        name: open_yazi
+        modifier: CONTROL
+        keycode: char_y
         mode: [vi_insert vi_normal emacs]
         event: [
-            {
-                send: executehostcommand,
-                cmd: "y"
-            }
+            {send: executehostcommand, cmd: "y"}
         ]
-    },
+    }
     {
-        name: open_lazygit,
-        modifier: CONTROL,
-        keycode: char_g,
+        name: open_lazygit
+        modifier: CONTROL
+        keycode: char_g
         mode: [vi_insert vi_normal emacs]
         event: [
-            {
-                send: executehostcommand,
-                cmd: "l"
-            }
+            {send: executehostcommand, cmd: "l"}
         ]
-    },
+    }
     {
-        name: just_menu,
+        name: just_menu
         modifier: ALT
         keycode: char_t
         mode: [vi_insert vi_normal emacs]
         event: {
             until: [
-                { send: menu name: just_menu }
-                { send: menupagenext }
+                {send: menu, name: just_menu}
+                {send: menupagenext}
             ]
         }
-    },
+    }
     {
-        name: just_build,
-        modifier: CONTROL,
-        keycode: char_b,
+        name: just_build
+        modifier: CONTROL
+        keycode: char_b
         mode: [vi_insert vi_normal emacs]
         event: [
-            {
-                send: executehostcommand,
-                cmd: "just build"
-            }
+            {send: executehostcommand, cmd: "just build"}
         ]
-    },
+    }
     {
-        name: just_default,
-        modifier: CONTROL_SHIFT,
-        keycode: char_b,
+        name: just_default
+        modifier: CONTROL_SHIFT
+        keycode: char_b
         mode: [vi_insert vi_normal emacs]
         event: [
-            {
-                send: executehostcommand,
-                cmd: "just default"
-            }
+            {send: executehostcommand, cmd: "just default"}
         ]
-    },
+    }
     {
-        name: no_ctrl_q,
-        modifier: CONTROL,
-        keycode: char_q,
+        name: no_ctrl_q
+        modifier: CONTROL
+        keycode: char_q
         mode: [emacs, vi_normal, vi_insert]
         event: null
     }
 ]
 
-$env.config.keybindings ++= [{
-    name: history_ui
-    modifier: control
-    keycode: char_h
-    mode: [emacs vi_insert vi_normal]
-    event: { send: executehostcommand, cmd: "history ui" }
-}]
+$env.config.keybindings ++= [
+    {
+        name: history_ui
+        modifier: control
+        keycode: char_h
+        mode: [emacs vi_insert vi_normal]
+        event: {send: executehostcommand, cmd: "history ui"}
+    }
+]

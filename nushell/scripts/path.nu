@@ -34,8 +34,8 @@ export def is-parent-of [
     child: path        # The potential child path
     --strict (-s)      # Return false if both paths are identical
 ]: path -> bool {
-    let parent = ($in | path expand | path split)
-    let target = ($child | path expand | path split)
+    let parent = $in | path expand | path split
+    let target = $child | path expand | path split
 
     if $strict and ($parent | length) >= ($target | length) {
         return false
