@@ -43,11 +43,11 @@ export def "into env" []: record -> string {
 
 export def "whats using" [path?: string]: string -> table<pid: int, name: string, cwd: string, command: string>, nothing -> table<pid: int, name: string, cwd: string, command: string> {
     if $in != null and $path != null {
-        error make "Must specify parameter through pipeline or argument, not both"
+        error make "Must specify parameter through pipeline or argument, not both" --unspanned
     }
     let output = $in | default $path
     if $output == null {
-        error make "Must specify parameter through pipeline or argument"
+        error make "Must specify parameter through pipeline or argument" --unspanned
     }
     let output = $output | path expand --no-symlink
     ps --long | select pid name cwd command | where cwd != null | where {|proc| $output | path is-parent-of $proc.cwd }

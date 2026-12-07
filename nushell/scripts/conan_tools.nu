@@ -47,7 +47,7 @@ export module version {
                 } else if ("version.txt" | path exists) {
                     open version.txt | str replace $version { $updated | to text } | save version.txt --force
                 } else {
-                    error make "Don't know where to update version :("
+                    error make "Don't know where to update version :(" --unspanned
                 }
             }
         }
