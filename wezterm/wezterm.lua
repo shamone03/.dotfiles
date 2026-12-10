@@ -13,15 +13,16 @@ if wezterm.target_triple == "x86_64-pc-windows-msvc" then
         XDG_CONFIG_HOME = os.getenv("projects") .. "/.dotfiles",
     }
     config.default_cwd = os.getenv("projects")
+    config.hide_tab_bar_if_only_one_tab = false
     TEMP_DIR = os.getenv("TEMP")
 else
     config.default_prog = { "nu" }
     config.window_decorations = "NONE"
     config.default_cwd = os.getenv("HOME") .. "/Projects"
+    config.hide_tab_bar_if_only_one_tab = true
     TEMP_DIR = os.getenv("HOME") .. "/.cache"
 end
 
-config.hide_tab_bar_if_only_one_tab = true
 config.font = wezterm.font({ family = "Hurmit Nerd Font Mono" })
 config.initial_rows = 25
 config.initial_cols = 110
