@@ -148,7 +148,7 @@ local function setup_dashboard()
             cmd = "lolcrab --animate --duration 1 --scale 0.023 " .. vim.fn.shellescape(header_path):gsub("\\", "/"),
             align = "center",
             height = 6,
-            indent = 3,
+            indent = 12,
             ttl = 0,
         }
     else
@@ -331,7 +331,7 @@ local function setup_common_keymaps()
     end
 
     local function editor_keymaps()
-        vim.keymap.set({ "i", "n" }, "<C-s>", vim.cmd.write, { desc = "Write buffer" })
+        -- vim.keymap.set({ "i", "n" }, "<C-s>", vim.cmd.write, { desc = "Write buffer" })
         vim.keymap.set({ "n" }, "<leader>w", vim.cmd.write, { desc = "Write buffer" })
         vim.keymap.set({ "n" }, "<leader>q", vim.cmd.quit, { desc = "Quit" })
         vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear highlights" })
@@ -354,7 +354,7 @@ local function setup_common_keymaps()
         vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Go to Left Window" })
         vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to Lower Window" })
         vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Go to Upper Window" })
-        vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window" })
+        -- vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to Right Window" }) TODO: this keymap is now used to clear multi cursor highlights
         vim.keymap.set("n", "<C-q>", "<C-w>q", { desc = "Close Window" })
         vim.keymap.set("n", "<C-Right>", "<C-w>>", { desc = "Increase window width" })
         vim.keymap.set("n", "<C-Left>", "<C-w><", { desc = "Decrease window width" })
@@ -508,6 +508,21 @@ local function setup_lsp_status()
     require("fidget").setup()
 end
 
+local function setup_flash()
+    vim.pack.add({ "https://github.com/folke/flash.nvim" })
+    require("flash").setup()
+    local function keymaps()
+        vim.keymap.set({ "n", "x", "o" }, "s", function() require("flash").jump() end, { desc = "Flash" })
+        vim.keymap.set({ "n", "x", "o" }, "S", function() require("flash").treesitter() end,
+            { desc = "Flash Treesitter" })
+        vim.keymap.set("o", "r", function() require("flash").remote() end, { desc = "Remote Flash" })
+        vim.keymap.set({ "o", "x" }, "R", function() require("flash").treesitter_search() end,
+            { desc = "Treesitter Search" })
+        vim.keymap.set("c", "<c-s>", function() require("flash").toggle() end, { desc = "Toggle Flash Search" })
+    end
+    keymaps()
+end
+
 setup_autocmds()
 setup_common_keymaps()
 setup_autocomplete_pairs()
@@ -529,6 +544,7 @@ setup_git_hints()
 setup_terminal()
 setup_keymap_hints()
 setup_session_management()
+setup_flash()
 
 setup_theme()
 if vim.g.neovide then
