@@ -1,6 +1,14 @@
 use path.nu
 export def --env project_source [] {
-    cd (open (path rev-parse .sources.txt --ceiling ($env.projects)/.builds) --raw)
+    let git_root = path rev-parse .git --ceiling $env.projects
+    let sources = path rev-parse .sources.txt --ceiling ($env.projects)/.builds
+    if $git_root != null {
+        cd ($git_root | path dirname)
+    } else if $sources != null {
+        cd (open $sources --raw)
+    } else {
+        error make "No .sources.txt or .git found" --unspanned
+    }
 }
 
 export def --env build [--release] {

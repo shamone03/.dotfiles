@@ -173,7 +173,7 @@ clean dry="false" permanent="false":
             'if ($in | is-not-empty) {' +
                 'rm ...$in --recursive --verbose' + ( if permanent == "true" { " --permanent" } else { " --trash" } ) +
                 '| each {' +
-                   ' if ($in.deleted) { print $"' + ( if permanent == "true" { "permanently " } else { "" } ) + 'deleted ($in.path)" } else { print $"(ansi red)did not delete ($in.path) because ($in.error)(ansi reset)"; error make $in.error; }' +
+                   ' if ($in.deleted) { print $"' + ( if permanent == "true" { "permanently " } else { "" } ) + 'deleted ($in.path)" } else { print $"(ansi red)did not delete ($in.path) because ($in.error)(ansi reset)"; error make $in.error --unspanned; }' +
                 '}' +
             '}'
         } }}; \

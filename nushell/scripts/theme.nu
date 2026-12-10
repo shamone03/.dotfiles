@@ -20,7 +20,7 @@ export def info [theme?: string@list, --preview]: nothing -> record {
     let theme_scheme = if $theme == null and ($tinted_theme_config_path | path exists) {
         open $tinted_theme_config_path
     } else if $theme == null and (not ($tinted_theme_config_path | path exists)) {
-        error make "Theme not initialized"
+        error make "Theme not initialized" --unspanned
     } else {
         try {
             http get $"https://raw.githubusercontent.com/tinted-theming/schemes/refs/heads/spec-0.11/base24/($theme).yaml"
