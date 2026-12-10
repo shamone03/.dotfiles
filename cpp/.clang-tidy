@@ -1,5 +1,20 @@
 ---
-Checks:          'clang-diagnostic-*,clang-analyzer-*,cppcoreguidelines-*,modernize-*,bugprone-*,performance-*,readability-*,-modernize-use-trailing-return-type,misc-const-correctness,misc-include-cleaner,misc-header-include-cycle,misc-unused-parameters'
-# WarningsAsErrors: 'clang-diagnostic-*,clang-analyzer-*,cppcoreguidelines-*,modernize-*,bugprone-*,performance-*,readability-*,-modernize-use-trailing-return-type,-modernize-use-nodiscard,misc-const-correctness,misc-include-cleaner,misc-header-include-cycle,misc-unused-parameters'
+Checks: >
+  clang-diagnostic-*,
+  clang-analyzer-*,
+  cppcoreguidelines-*,
+  -cppcoreguidelines-special-member-functions,
+  -cppcoreguidelines-owning-memory,
+  modernize-*,
+  bugprone-*,
+  -bugprone-reserved-identifier,
+  performance-*,
+  readability-*,
+  -modernize-use-trailing-return-type,
+  misc-const-correctness,
+  misc-include-cleaner,
+  misc-header-include-cycle,
+  misc-unused-parameters,
+
 HeaderFilterRegex: '.*'
 ...

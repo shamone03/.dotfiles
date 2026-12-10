@@ -4,7 +4,7 @@ BasedOnStyle: Mozilla # Options: LLVM, Google, Chromium, Mozilla, WebKit, Micros
 Standard: Latest # Options: C++98, C++03, C++11, C++14, C++17, C++20, Latest
 LineEnding: CRLF # Options: LF, CRLF, CR
 ColumnLimit: 160
-SortIncludes: false
+SortIncludes: { Enabled: false }
 
 # InsertTrailingCommas: None # Options: None, Wrapped
 # ReflowComments: false
@@ -28,8 +28,12 @@ AccessModifierOffset: -4
 # IndentGotoLabels: true
 # IndentRequiresClause: true
 # IndentWrappedFunctionNames: false
-# BinPackArguments: false
-# BinPackParameters: false
+PackArguments:
+  BinPack: UseBreakAfter
+  BreakAfter: 2
+PackParameters:
+  BinPack: UseBreakAfter
+  BreakAfter: 2
 # LambdaBodyIndentation: Signature # Options: None, Signature
 
 # # Alignment Settings
@@ -55,6 +59,7 @@ ConstructorInitializerAllOnOneLineOrOnePerLine: true
 AllowAllArgumentsOnNextLine: true
 AllowAllParametersOfDeclarationOnNextLine: true
 AllowShortLambdasOnASingleLine: None # Options: None, Empty, Inline (short, simple ones), All
+AllowShortBlocksOnASingleLine: Empty # Options: Never, Empty, Always
 BraceWrapping:
   AfterFunction: true
   AfterClass: true
@@ -71,7 +76,7 @@ BraceWrapping:
   SplitEmptyFunction: false
   SplitEmptyRecord: false
   SplitEmptyNamespace: false
-Cpp11BracedListStyle : true
+Cpp11BracedListStyle: true
 BreakArrays: true
 # BreakFunctionDefinitionParameters: true
 BreakAdjacentStringLiterals: false
@@ -79,7 +84,8 @@ BreakAdjacentStringLiterals: false
 # MaxEmptyLinesToKeep: 2
 # BreakAfterAttributes: Leave # Options: Always, Leave, Never
 # BreakAfterJaFieldAnnotations: false
-# BreakBeforeBinaryOperators: None # Options: None, NonAssignment, All
+BreakBinaryOperations: OnePerLine
+BreakBeforeBinaryOperators: true
 # BreakBeforeConceptDeclarations: Always # Options: Always, Never
 # BreakBeforeInlineASMColon: OnlyMultiline # Options: Always, Never, OnlyMultiline
 # BreakBeforeTernaryOperators: true
@@ -114,15 +120,15 @@ SpaceBeforeParens: Never # Options: Never, ControlStatements, Always
 # SpaceBeforeJsonColon: false
 # SpaceBeforeParensOptions:
 #   AfterControlStatements: false
-  # AfterForeachMacros: true
-  # AfterFunctionDeclarationName: false
-  # AfterFunctionDefinitionName: false
-  # AfterIfMacros: true
-  # AfterOverloadedOperator: false
-  # AfterPlacementOperator: true
-  # AfterRequiresInClause: false
-  # AfterRequiresInExpression: false
-  # BeforeNonEmptyParentheses: false
+# AfterForeachMacros: true
+# AfterFunctionDeclarationName: false
+# AfterFunctionDefinitionName: false
+# AfterIfMacros: true
+# AfterOverloadedOperator: false
+# AfterPlacementOperator: true
+# AfterRequiresInClause: false
+# AfterRequiresInExpression: false
+# BeforeNonEmptyParentheses: false
 # SpaceBeforeRangeBasedForLoopColon: true
 # SpaceBeforeSquareBrackets: false
 # SpaceInEmptyBlock: false
