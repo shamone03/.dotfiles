@@ -19,7 +19,7 @@ sources_dir := if path_exists( "CMakeLists.txt" ) == "true" {
     }
 
 [private]
-unique_build_dir := trim( replace( shell(f"'{{ root }}' | path relative-to $env.projects"), '\', '/' ) )
+unique_build_dir := trim( replace( shell(f"'{{ root }}' | path relative-to '{{ projects_dir }}'"), '\', '/' ) )
 build_dir := if env_name != "" { builds_dir / env_name / unique_build_dir } else { builds_dir / unique_build_dir }
 verbose := "false"
 quiet := "false"
