@@ -11,6 +11,7 @@ export def justfile [] {
 export def vscode [] {
     use ../constants.nu
     if $constants.is_work {
+        mkdir .vscode
         cp $"($env.projects)/.dotfiles/vscode/work.vscode/*" .vscode/ --recursive --verbose
     }
 }
