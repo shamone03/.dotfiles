@@ -23,7 +23,7 @@ export def list-local-updates [] {
     | where {
         let local_cache_version = $in.versions | where source == "Local Cache" | first | get version;
         let remote_version = $in.versions | where source == conan2-local | first | get version;
-        $local_cache_version != $remote_version
+        ($local_cache_version | into semver) > ($remote_version | into semver)
     }
 }
 
