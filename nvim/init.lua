@@ -60,6 +60,15 @@ vim.diagnostic.config({
     virtual_text = vim.g.shmn_virtual_text, -- show inline diagnostics
 })
 
+local function file_exists(path)
+    local f = io.open(path, "r")
+    if f then
+        f:close()
+        return true
+    end
+    return false
+end
+
 local function setup_treesitter()
     vim.pack.add({
         "https://github.com/nvim-treesitter/nvim-treesitter",
@@ -137,18 +146,29 @@ end
 
 local function setup_dashboard()
     vim.pack.add({ "https://github.com/folke/snacks.nvim" })
+    ---@class DashboardConfig
+    ---@field indent number
+    ---@field header string
+    local dashboard = nil
 
-    local header_path = vim.fn.stdpath("config") .. "/dashboard.txt"
+    local shmn_dashboard = os.getenv("projects") .. "/.dotfiles/nvim/shmn_dashboard.lua"
+    local work_dashboard = os.getenv("projects") .. "/.dotfiles/nvim/work_dashboard.lua"
+    if file_exists(work_dashboard) then
+        dashboard = dofile(work_dashboard)
+    elseif file_exists(shmn_dashboard) then
+        dashboard = dofile(shmn_dashboard)
+    end
+
     local lolcrab = vim.fn.executable("lolcrab") == 1
 
     local header_section
-    if lolcrab then
+    if lolcrab and dashboard then
         header_section = {
             section = "terminal",
-            cmd = "lolcrab --animate --duration 1 --scale 0.023 " .. vim.fn.shellescape(header_path):gsub("\\", "/"),
+            cmd = '"' .. dashboard.header .. '" | lolcrab --animate --duration 1 --scale 0.023',
             align = "center",
             height = 6,
-            indent = 3,
+            indent = dashboard.indent,
             ttl = 0,
         }
     else
@@ -161,7 +181,7 @@ local function setup_dashboard()
         dashboard = {
             enabled = true,
             preset = {
-                header = (not lolcrab) and table.concat(vim.fn.readfile(header_path), "\n"),
+                header = (not lolcrab) and (dashboard and dashboard.header) or "",
                 keys = {
                     {
                         icon = "󰚰 ",
@@ -512,13 +532,21 @@ local function setup_flash()
     vim.pack.add({ "https://github.com/folke/flash.nvim" })
     require("flash").setup()
     local function keymaps()
-        vim.keymap.set({ "n", "x", "o" }, "s", function() require("flash").jump() end, { desc = "Flash" })
-        vim.keymap.set({ "n", "x", "o" }, "S", function() require("flash").treesitter() end,
-            { desc = "Flash Treesitter" })
-        vim.keymap.set("o", "r", function() require("flash").remote() end, { desc = "Remote Flash" })
-        vim.keymap.set({ "o", "x" }, "R", function() require("flash").treesitter_search() end,
-            { desc = "Treesitter Search" })
-        vim.keymap.set("c", "<c-s>", function() require("flash").toggle() end, { desc = "Toggle Flash Search" })
+        vim.keymap.set({ "n", "x", "o" }, "s", function()
+            require("flash").jump()
+        end, { desc = "Flash" })
+        vim.keymap.set({ "n", "x", "o" }, "S", function()
+            require("flash").treesitter()
+        end, { desc = "Flash Treesitter" })
+        vim.keymap.set("o", "r", function()
+            require("flash").remote()
+        end, { desc = "Remote Flash" })
+        vim.keymap.set({ "o", "x" }, "R", function()
+            require("flash").treesitter_search()
+        end, { desc = "Treesitter Search" })
+        vim.keymap.set("c", "<c-s>", function()
+            require("flash").toggle()
+        end, { desc = "Toggle Flash Search" })
     end
     keymaps()
 end
