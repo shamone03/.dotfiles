@@ -86,8 +86,24 @@ local function setup_lsp()
         "https://github.com/neovim/nvim-lspconfig",
     })
     require("mason").setup()
+
     require("mason-lspconfig").setup({
-        ensure_installed = { "lua_ls", "marksman", "taplo", "clangd", "rust_analyzer" },
+        ensure_installed = {
+            "clangd",
+            "jsonls",
+            "just",
+            "lua_ls",
+            "marksman",
+            "neocmake",
+            "pyright",
+            "ruff",
+            "rust_analyzer",
+            "stylua",
+            "taplo",
+            -- "clang-format",
+            -- "markdownlint",
+            -- "tree-sitter-cli",
+        },
     })
 
     local pack_path = vim.fn.stdpath("data") .. "/site/pack"
