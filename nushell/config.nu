@@ -10,6 +10,7 @@ use $scripts *
 use $work_nushell *
 
 if $nu.is-interactive and $constants.is_work {
+    vsdev
     try {
         conan_venv switch
     }

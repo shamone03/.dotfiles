@@ -24,6 +24,11 @@ run = 'plugin cd-sources'
 desc = "Go to builds sources"
 
 [[mgr.prepend_keymap]]
+on = ["g", "p"]
+run = 'shell -- ya emit cd "$(git rev-parse --show-toplevel)"'
+desc = "Go to project root"
+
+[[mgr.prepend_keymap]]
 on = ["g", "j"]
 run = 'shell --block -- just --choose'
 desc = "Pick recipe"

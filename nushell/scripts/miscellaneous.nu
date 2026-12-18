@@ -1,4 +1,6 @@
 use path.nu
+use ../constants.nu
+const vsdevenv = $"($constants.temp_dir)/vsdev.json"
 
 export def open-repo [--pull-request(-p)] {
     mut link = git config --get remote.origin.url | str trim
@@ -67,4 +69,24 @@ def "history ui" [] {
     if $r.action == "submit" {
         commandline edit --replace $r.selected.command
     }
+}
+
+export def --env vsdev [arch: string = "x64", --refresh] {
+    if not ($vsdevenv | path exists) or $refresh {
+        let vcvarsall = ^$"($env.'ProgramFiles(x86)')/Microsoft Visual Studio/Installer/vswhere.exe" -latest -format json
+        | from json
+        | first
+        | get installationPath
+        | path join VC\Auxiliary\Build\vcvarsall.bat
+        let env_update = ^cmd.exe /c $vcvarsall x64 > nul "&&" set
+        | lines
+        | parse "{key}={value}"
+        | where key != PWD
+        | where not ($it.key | str contains PROMPT)
+        | where key != ENV_CONVERSIONS
+        | transpose --ignore-titles --as-record --header-row
+
+        $env_update | to json | save $vsdevenv --force
+    }
+    open $vsdevenv | load-env
 }
