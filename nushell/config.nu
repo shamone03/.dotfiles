@@ -71,6 +71,7 @@ $env.config.history = {
     isolation: true
 }
 $env.config.max_last_result_size = 10mb
+$env.config.auto_pairs.enable = true
 
 # Disable prompt from Nushell Because it is duplicated with that of Starship
 $env.PROMPT_INDICATOR_VI_NORMAL = ""
