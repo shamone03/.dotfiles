@@ -7,7 +7,7 @@ local TEMP_DIR = nil
 -- This is where you actually apply your config choices.
 config.window_background_opacity = 1.0
 if wezterm.target_triple == "x86_64-pc-windows-msvc" then
-	config.default_prog = { "nu", "--experimental-options=native-clip" }
+	config.default_prog = { "nu" }
 	config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
 	config.set_environment_variables = {
 		XDG_CONFIG_HOME = os.getenv("projects") .. "/.dotfiles",
