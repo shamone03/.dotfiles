@@ -349,7 +349,11 @@ local function setup_common_keymaps()
     local function lsp_keymaps()
         vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
         vim.keymap.set({ "i", "n" }, "<A-o>", "<cmd>LspClangdSwitchSourceHeader<CR>", { desc = "Switch source/header" })
-        vim.keymap.set({ "n", "x" }, "<leader>f", vim.lsp.buf.format, { desc = "Format current buffer/selection" })
+        vim.keymap.set({ "n", "x" }, "<leader>ff", vim.lsp.buf.format, { desc = "Format current buffer/selection" })
+        vim.keymap.set({ "n", "x" }, "<leader>fw", function()
+            vim.lsp.buf.format()
+            vim.cmd.write()
+        end, { desc = "Format current buffer/selection and save" })
         vim.keymap.set({ "n", "x" }, "<leader>.", function()
             vim.lsp.buf.code_action({ apply = true })
         end, { desc = "Show and/or apply code action" })
@@ -536,7 +540,7 @@ end
 
 local function setup_lsp_status()
     vim.pack.add({ "https://github.com/j-hui/fidget.nvim" })
-    require("fidget").setup()
+    require("fidget").setup({})
 end
 
 local function setup_flash()
