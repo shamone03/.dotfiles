@@ -53,7 +53,7 @@
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
-      "rev": "adb5e8f64e96dd372bc77aab5fdab6bc7544fef0",
+      "rev": "3fd62232102afa011518bf01a2751a2019e13307",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-web-devicons": {
@@ -65,7 +65,7 @@
       "src": "https://github.com/nvim-lua/plenary.nvim"
     },
     "shmn-sessions.nvim": {
-      "rev": "df5f1db5eaf9da07bfe526505460341c71f87446",
+      "rev": "8c247ec7013e625343eab13d40a6e181136d08ae",
       "src": "https://github.com/shamone03/shmn-sessions.nvim"
     },
     "shmn-terminal.nvim": {

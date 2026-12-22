@@ -1,4 +1,3 @@
-use starship.nu
 use constants.nu
 
 const os_tools = if $nu.os-info.name == "linux" { "linux.nu" } else { "windows.nu" }
@@ -10,6 +9,7 @@ use $scripts *
 use $work_nushell *
 
 if $nu.is-interactive and $constants.is_work {
+    use starship.nu
     try {
         vsdev
         conan-venv switch
@@ -73,9 +73,10 @@ $env.config.max_last_result_size = 10mb
 $env.config.auto_pairs.enable = true
 
 # Disable prompt from Nushell Because it is duplicated with that of Starship
-$env.config.prompt.vi_insert = ""
-$env.config.prompt.vi_normal = ""
-
+if $env has STARSHIP_SHELL {
+    $env.config.prompt.vi_insert = ""
+    $env.config.prompt.vi_normal = ""
+}
 # Use cursor shapes to differentiate instead
 $env.config.cursor_shape.vi_insert = "blink_line"
 $env.config.cursor_shape.vi_normal = "blink_block"

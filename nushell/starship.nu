@@ -1,37 +1,31 @@
 export-env {
-    $env.STARSHIP_SHELL = "nu"
     load-env {
-    STARSHIP_SESSION_KEY: (random chars -l 16)
-    PROMPT_MULTILINE_INDICATOR: (
-        ^'starship' prompt --continuation
-    )
-
-    # Does not play well with default character module.
-    # TODO: Also Use starship vi mode indicators?
-    PROMPT_INDICATOR: "", 
-
-    PROMPT_COMMAND: { ||
-        # jobs are not supported
-        (
-            ^'starship' prompt
-                --cmd-duration $env.CMD_DURATION_MS
-                $"--status=($env.LAST_EXIT_CODE)"
-                --terminal-width (term size).columns
+        STARSHIP_SHELL: "nu"
+        STARSHIP_SESSION_KEY: (random chars -l 16)
+        PROMPT_MULTILINE_INDICATOR: (
+            ^'starship' prompt --continuation
         )
-    }
 
-    config: ($env.config? | default {} | merge {
-        render_right_prompt_on_last_line: true
-    })
+        PROMPT_COMMAND: { ||
+            let width = (term size).columns
+            let duration = $env.CMD_DURATION_MS
+            let status = $env.LAST_EXIT_CODE
 
-    PROMPT_COMMAND_RIGHT: { ||
-        (
-            ^'starship' prompt
-                --right
-                --cmd-duration $env.CMD_DURATION_MS
-                $"--status=($env.LAST_EXIT_CODE)"
-                --terminal-width (term size).columns
-        )
+            job spawn --auto-kill { ||
+                let left = (
+                    ^'starship' prompt
+                        --cmd-duration $duration
+                        $"--status=($status)"
+                        --terminal-width $width
+                )
+                commandline set-prompt $left
+            } | ignore
+
+            # Immediate lightweight placeholder while Starship runs
+            $"\n(ansi grey)($env.PWD | path basename)(ansi reset)\n❯ "
+        }
+
+        PROMPT_COMMAND_RIGHT: {||}
+
     }
-}
 }

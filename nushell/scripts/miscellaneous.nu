@@ -83,6 +83,7 @@ export def --env vsdev [arch: string = "x64", --refresh] {
         | parse "{key}={value}"
         | where key != PWD
         | where not ($it.key | str contains PROMPT)
+        | where not ($it.key | str contains STARSHIP)
         | where key != ENV_CONVERSIONS
         | transpose --ignore-titles --as-record --header-row
 
