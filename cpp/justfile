@@ -1,6 +1,7 @@
 set shell := ["nu", "--no-config-file", "--no-std-lib", "--no-history", "-c"]
 set script-interpreter := ["nu", "--no-config-file", "--no-history"]
 set unstable
+set lists
 
 [private]
 version := "1.2.0"
@@ -53,7 +54,7 @@ conan_verbosity := if verbose == "true" {
 [private]
 build_verbosity := if verbose == "true" { "--verbose " } else { "" }
 [private]
-all_build := if generator == "vstudio" { "ALL_BUILD" } else { "all" }
+all_build := if generator == "vstudio" || !(build_profile =~ "ninja") { "ALL_BUILD" } else { "all" }
 [private]
 package_info_cmd := "conan inspect " + conan_dir + " --format json | from json"
 [private]
