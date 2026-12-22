@@ -1,2 +1,2 @@
-export const temp_dir = if $nu.os-info.name == "linux" { ($nu.home-dir)/.cache/shmn } else { ($nu.temp-dir)/shmn }
+export const temp_dir = ($nu.home-dir)/.cache/shmn
 export const is_work = true

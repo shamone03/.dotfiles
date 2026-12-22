@@ -10,9 +10,9 @@ use $scripts *
 use $work_nushell *
 
 if $nu.is-interactive and $constants.is_work {
-    vsdev
     try {
-        conan_venv switch
+        vsdev
+        conan-venv switch
     }
 }
 
@@ -22,7 +22,6 @@ let carapace_completer = {|place|
 $env.config.completions.external.completer = $carapace_completer
 $env.CARAPACE_LENIENT = 1
 $env.CARAPACE_EXCLUDES = "go"
-# $env.PATH ++= [$"($env.projects)/.dotfiles/nushell/nupm/plugins/bin"]
 $env.STARSHIP_CONFIG = $"($env.projects)/.dotfiles/starship/starship.toml"
 $env.JUST_COMMAND_COLOR = "purple"
 $env.JUST_HIGHLIGHT = true
@@ -74,8 +73,8 @@ $env.config.max_last_result_size = 10mb
 $env.config.auto_pairs.enable = true
 
 # Disable prompt from Nushell Because it is duplicated with that of Starship
-$env.PROMPT_INDICATOR_VI_NORMAL = ""
-$env.PROMPT_INDICATOR_VI_INSERT = ""
+$env.config.prompt.vi_insert = ""
+$env.config.prompt.vi_normal = ""
 
 # Use cursor shapes to differentiate instead
 $env.config.cursor_shape.vi_insert = "blink_line"

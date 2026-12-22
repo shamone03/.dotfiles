@@ -1,28 +1,28 @@
+package.path = package.path .. ";" .. os.getenv("projects") .. "/.dotfiles/lua/?.lua"
 -- Pull in the wezterm API
 local wezterm = require("wezterm")
 -- This will hold the configuration.
 local config = wezterm.config_builder()
 
-local TEMP_DIR = nil
--- This is where you actually apply your config choices.
-config.window_background_opacity = 1.0
-if wezterm.target_triple == "x86_64-pc-windows-msvc" then
-	config.default_prog = { "nu" }
+local dirs = require("shmn_dirs")
+local PLATFORM = wezterm.target_triple == "x86_64-pc-windows-msvc" and "windows" or "linux"
+local TEMP_DIR = dirs.cache_dir(PLATFORM)
+local PROJECTS = dirs.projects_dir(PLATFORM)
+if PLATFORM == "windows" then
 	config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
 	config.set_environment_variables = {
-		XDG_CONFIG_HOME = os.getenv("projects") .. "/.dotfiles",
+		XDG_CONFIG_HOME = PROJECTS .. "/.dotfiles",
 	}
-	config.default_cwd = os.getenv("projects")
+	config.default_cwd = PROJECTS
 	config.hide_tab_bar_if_only_one_tab = false
-	TEMP_DIR = os.getenv("TEMP")
 else
-	config.default_prog = { "nu" }
 	config.window_decorations = "NONE"
-	config.default_cwd = os.getenv("HOME") .. "/Projects"
+	config.default_cwd = PROJECTS
 	config.hide_tab_bar_if_only_one_tab = true
-	TEMP_DIR = os.getenv("HOME") .. "/.cache"
 end
 
+config.window_background_opacity = 1.0
+config.default_prog = { "nu" }
 config.font = wezterm.font({ family = "Hurmit Nerd Font Mono" })
 config.initial_rows = 25
 config.initial_cols = 110
@@ -31,17 +31,8 @@ config.front_end = "WebGpu"
 config.tab_bar_at_bottom = true
 local act = wezterm.action
 
-local function file_exists(path)
-	local f = io.open(path, "r")
-	if f then
-		f:close()
-		return true
-	end
-	return false
-end
-
 local theme_path = TEMP_DIR .. "/shmn/wezterm-base16-theme.yaml"
-if file_exists(theme_path) then
+if require("shmn_file").file_exists(theme_path) then
 	local colors, _ = wezterm.color.load_base16_scheme(theme_path)
 	config.colors = colors
 	wezterm.add_to_config_reload_watch_list(theme_path)

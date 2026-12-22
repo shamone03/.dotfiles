@@ -1,3 +1,4 @@
+package.path = package.path .. ";" .. os.getenv("projects") .. "/.dotfiles/lua/?.lua"
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 vim.g.shmn_virtual_text = true
@@ -6,13 +7,12 @@ vim.g.shmn_animations_enabled = false
 
 vim.opt.backup = true
 local is_windows = vim.uv.os_uname().sysname == "Windows_NT"
-local TEMP_DIR = nil
+local PLATFORM = is_windows and "windows" or "linux"
+local TEMP_DIR = require("shmn_dirs").cache_dir(PLATFORM)
 if is_windows then
     vim.opt.backupdir = "C:/.backup//"
-    TEMP_DIR = os.getenv("TEMP")
 else
     vim.opt.backupdir = "/home/shamone/.nvim-backup//"
-    TEMP_DIR = os.getenv("HOME") .. "/.cache"
 end
 
 vim.opt.relativenumber = true
@@ -59,15 +59,6 @@ vim.diagnostic.config({
     },
     virtual_text = vim.g.shmn_virtual_text, -- show inline diagnostics
 })
-
-local function file_exists(path)
-    local f = io.open(path, "r")
-    if f then
-        f:close()
-        return true
-    end
-    return false
-end
 
 local function setup_treesitter()
     vim.pack.add({
@@ -167,11 +158,13 @@ local function setup_dashboard()
     ---@field header string
     local dashboard = nil
 
-    local shmn_dashboard = os.getenv("projects") .. "/.dotfiles/nvim/shmn_dashboard.lua"
-    local work_dashboard = os.getenv("projects") .. "/.dotfiles/nvim/work_dashboard.lua"
-    if file_exists(work_dashboard) then
+    local dirs = require("shmn_dirs")
+    local shmn_dashboard = dirs.projects_dir(PLATFORM) .. "/.dotfiles/nvim/shmn_dashboard.lua"
+    local work_dashboard = dirs.projects_dir(PLATFORM) .. "/.dotfiles/nvim/work_dashboard.lua"
+    local file_io = require("shmn_file")
+    if file_io.file_exists(work_dashboard) then
         dashboard = dofile(work_dashboard)
-    elseif file_exists(shmn_dashboard) then
+    elseif file_io.file_exists(shmn_dashboard) then
         dashboard = dofile(shmn_dashboard)
     end
 
@@ -438,10 +431,12 @@ local function apply_theme()
 
         if theme ~= "" then
             pcall(vim.cmd.colorscheme, theme)
+            return theme
         end
     else
         local default_theme = "base24-flexoki-dark"
         pcall(vim.cmd.colorscheme, default_theme)
+        return default_theme
     end
 end
 
