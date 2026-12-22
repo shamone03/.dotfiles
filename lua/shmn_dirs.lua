@@ -5,23 +5,17 @@ local M = {}
 ---@param platform OsPlatform
 M.home_dir = function(platform)
 	if platform == "windows" then
-		return os.getenv("HOMEDRIVE") .. os.getenv("HOMEPATH") .. "/"
+		return os.getenv("HOMEDRIVE") .. os.getenv("HOMEPATH")
 	elseif platform == "linux" then
-		return os.getenv("HOME") .. "/"
+		return os.getenv("HOME")
 	else
-		return "~/"
+		return "~"
 	end
 end
 
 ---@param platform OsPlatform
 M.cache_dir = function(platform)
-	if platform == "windows" then
-		return M.home_dir(platform) .. "/.cache"
-	elseif platform == "linux" then
-		return M.home_dir(platform) .. "/.cache"
-	else
-		return "~/.cache"
-	end
+	return M.home_dir(platform) .. "/.cache"
 end
 
 ---@param platform OsPlatform
