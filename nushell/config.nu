@@ -9,7 +9,6 @@ use $scripts *
 use $work_nushell *
 
 if $nu.is-interactive and $constants.is_work {
-    use starship.nu
     try {
         vsdev
         conan-venv switch
@@ -73,10 +72,29 @@ $env.config.max_last_result_size = 10mb
 $env.config.auto_pairs.enable = true
 
 # Disable prompt from Nushell Because it is duplicated with that of Starship
-if $env has STARSHIP_SHELL {
-    $env.config.prompt.vi_insert = ""
-    $env.config.prompt.vi_normal = ""
+$env.config.prompt.vi_insert = ""
+$env.config.prompt.vi_normal = ""
+$env.config.prompt.left = { ||
+    let width = (term size).columns
+    let duration = $env.CMD_DURATION_MS
+    let status = $env.LAST_EXIT_CODE
+
+    job spawn --auto-kill { ||
+      let left = (
+        ^'starship' prompt
+        --cmd-duration $duration
+        $"--status=($status)"
+        --terminal-width $width
+      )
+      commandline set-prompt $left
+    } | ignore
+
+    $"\n(ansi attr_blink_fast)(ansi grey)($env.PWD | path basename)(ansi reset)\n(ansi dark_gray_bold)❯(ansi reset)(ansi reset) "
 }
+$env.config.prompt.multiline = {||
+    starship prompt --continuation
+}
+$env.config.prompt.right = ""
 # Use cursor shapes to differentiate instead
 $env.config.cursor_shape.vi_insert = "blink_line"
 $env.config.cursor_shape.vi_normal = "blink_block"
