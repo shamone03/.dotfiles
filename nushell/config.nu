@@ -15,10 +15,12 @@ if $nu.is-interactive and $constants.is_work {
     }
 }
 
-let carapace_completer = {|place|
-    carapace $place.command.0 nushell ...$place.command | from json
+if (which carapace | where type == external | is-not-empty) {
+    let carapace_completer = {|place|
+        carapace $place.command.0 nushell ...$place.command | from json
+    }
+    $env.config.completions.external.completer = $carapace_completer
 }
-$env.config.completions.external.completer = $carapace_completer
 $env.CARAPACE_LENIENT = 1
 $env.CARAPACE_EXCLUDES = "go"
 $env.STARSHIP_CONFIG = $"($env.projects)/.dotfiles/starship/starship.toml"
@@ -71,42 +73,44 @@ $env.config.history = {
 $env.config.max_last_result_size = 10mb
 $env.config.auto_pairs.enable = true
 
-# Disable prompt from Nushell Because it is duplicated with that of Starship
-$env.config.prompt.vi_insert = ""
-$env.config.prompt.vi_normal = ""
-$env.config.prompt.left = {||
-    let width = (term size).columns
-    let duration = $env.CMD_DURATION_MS
-    let status = $env.LAST_EXIT_CODE
-    let jobs = job list | length
+if (which starship | where type == external | is-not-empty) {
+    $env.config.prompt.left = {||
+        let duration = $env.CMD_DURATION_MS
+        let status = $env.LAST_EXIT_CODE
+        let jobs = job list | length
 
-    job spawn --auto-kill { ||
-        commandline set-prompt (starship prompt --cmd-duration $duration --status $status --terminal-width $width --jobs $jobs)
-    } | ignore
+        job spawn --auto-kill { ||
+            let width = (term size).columns
+            commandline set-prompt (starship prompt --cmd-duration $duration --status $status --terminal-width $width --jobs $jobs)
+        } | ignore
 
-    $"\n(ansi attr_blink_fast)(ansi dark_gray)($env.PWD | path basename)(ansi reset)\n(ansi dark_gray_bold)❯(ansi reset)(ansi reset) "
+        $"\n(ansi dark_gray)($env.PWD | path basename)(ansi reset)\n(ansi dark_gray_bold)❯(ansi reset) "
+    }
+    $env.config.prompt.right = {||
+        let duration = $env.CMD_DURATION_MS
+        let status = $env.LAST_EXIT_CODE
+        let jobs = job list | length
+
+        job spawn --auto-kill { ||
+            let width = (term size).columns
+            commandline set-prompt --right (starship prompt --right --cmd-duration $duration --status $status --terminal-width $width --jobs $jobs)
+        } | ignore
+
+        ""
+    }
+    $env.config.prompt.multiline = {|| starship prompt --continuation }
+    $env.config.prompt.render_right_on_last_line = true
+
+    $env.config.prompt.vi_insert = ""
+    $env.config.prompt.vi_normal = ""
+    $env.config.cursor_shape.vi_insert = "blink_line"
+    $env.config.cursor_shape.vi_normal = "blink_block"
 }
-$env.config.prompt.right = {||
-    let width = (term size).columns
-    let duration = $env.CMD_DURATION_MS
-    let status = $env.LAST_EXIT_CODE
-    let jobs = job list | length
 
-    job spawn --auto-kill { ||
-        commandline set-prompt --right (starship prompt --right --cmd-duration $duration --status $status --terminal-width $width --jobs $jobs)
-    } | ignore
-
-    ""
-}
-$env.config.prompt.multiline = {|| starship prompt --continuation }
-$env.config.prompt.render_right_on_last_line = true
-# Use cursor shapes to differentiate instead
-$env.config.cursor_shape.vi_insert = "blink_line"
-$env.config.cursor_shape.vi_normal = "blink_block"
 $env.config.hooks.pre_prompt = [
     {
         let duration = $env.CMD_DURATION_MS | into duration --unit ms
-        let last_command = (history --long | where session_id == (history session) | last).command?
+        let last_command = (history --long | last).command?
         if $last_command != null {
             if (($last_command == "j") or ($last_command | str starts-with "j ") or ($last_command | str starts-with "just")) and $duration > 10sec {
                 let wd = $env.PWD | path relative-to $env.projects
