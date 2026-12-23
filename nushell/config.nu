@@ -80,13 +80,7 @@ $env.config.prompt.left = { ||
     let status = $env.LAST_EXIT_CODE
 
     job spawn --auto-kill { ||
-      let left = (
-        ^'starship' prompt
-        --cmd-duration $duration
-        $"--status=($status)"
-        --terminal-width $width
-      )
-      commandline set-prompt $left
+        commandline set-prompt (starship prompt --cmd-duration $duration --status $status --terminal-width $width)
     } | ignore
 
     $"\n(ansi attr_blink_fast)(ansi grey)($env.PWD | path basename)(ansi reset)\n(ansi dark_gray_bold)❯(ansi reset)(ansi reset) "
