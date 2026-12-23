@@ -74,7 +74,7 @@ $env.config.auto_pairs.enable = true
 # Disable prompt from Nushell Because it is duplicated with that of Starship
 $env.config.prompt.vi_insert = ""
 $env.config.prompt.vi_normal = ""
-$env.config.prompt.left = { ||
+$env.config.prompt.left = {||
     let width = (term size).columns
     let duration = $env.CMD_DURATION_MS
     let status = $env.LAST_EXIT_CODE
@@ -85,9 +85,7 @@ $env.config.prompt.left = { ||
 
     $"\n(ansi attr_blink_fast)(ansi grey)($env.PWD | path basename)(ansi reset)\n(ansi dark_gray_bold)❯(ansi reset)(ansi reset) "
 }
-$env.config.prompt.multiline = {||
-    starship prompt --continuation
-}
+$env.config.prompt.multiline = {|| starship prompt --continuation }
 $env.config.prompt.right = ""
 # Use cursor shapes to differentiate instead
 $env.config.cursor_shape.vi_insert = "blink_line"

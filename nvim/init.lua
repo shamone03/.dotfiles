@@ -90,7 +90,7 @@ local function setup_lsp()
             "ruff",
             "rust_analyzer",
             "stylua",
-            "taplo",
+            "tombi"
             -- "clang-format",
             -- "markdownlint",
             -- "tree-sitter-cli",
