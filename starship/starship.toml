@@ -1,5 +1,6 @@
 "$schema" = 'https://starship.rs/config-schema.json'
-format = "$all$conan$cmake$cmd_duration$line_break$character"
+format = "$all$conan$cmake$python$cmd_duration$line_break$character"
+command_timeout = 1000
 
 [custom.conan]
 shell = "nu"
@@ -22,6 +23,3 @@ symbol = " "
 [directory]
 read_only = " 󰌾"
 style = "bright-red"
-
-[python]
-disabled = true

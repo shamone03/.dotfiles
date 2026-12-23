@@ -78,15 +78,28 @@ $env.config.prompt.left = {||
     let width = (term size).columns
     let duration = $env.CMD_DURATION_MS
     let status = $env.LAST_EXIT_CODE
+    let jobs = job list | length
 
     job spawn --auto-kill { ||
-        commandline set-prompt (starship prompt --cmd-duration $duration --status $status --terminal-width $width)
+        commandline set-prompt (starship prompt --cmd-duration $duration --status $status --terminal-width $width --jobs $jobs)
     } | ignore
 
-    $"\n(ansi attr_blink_fast)(ansi grey)($env.PWD | path basename)(ansi reset)\n(ansi dark_gray_bold)❯(ansi reset)(ansi reset) "
+    $"\n(ansi attr_blink_fast)(ansi dark_gray)($env.PWD | path basename)(ansi reset)\n(ansi dark_gray_bold)❯(ansi reset)(ansi reset) "
+}
+$env.config.prompt.right = {||
+    let width = (term size).columns
+    let duration = $env.CMD_DURATION_MS
+    let status = $env.LAST_EXIT_CODE
+    let jobs = job list | length
+
+    job spawn --auto-kill { ||
+        commandline set-prompt --right (starship prompt --right --cmd-duration $duration --status $status --terminal-width $width --jobs $jobs)
+    } | ignore
+
+    ""
 }
 $env.config.prompt.multiline = {|| starship prompt --continuation }
-$env.config.prompt.right = ""
+$env.config.prompt.render_right_on_last_line = true
 # Use cursor shapes to differentiate instead
 $env.config.cursor_shape.vi_insert = "blink_line"
 $env.config.cursor_shape.vi_normal = "blink_block"

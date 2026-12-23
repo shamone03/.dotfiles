@@ -1,5 +1,5 @@
 export module path.nu
-export module conan_tools.nu
+export module conan-tools.nu
 export module config.nu
 export module import.nu
 export module search.nu
